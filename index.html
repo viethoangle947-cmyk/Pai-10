@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>BTVN - Refactor code thành function</title>
+</head>
+<body>
+<script>
+    const order = {
+        customer: { name: 'Mai', city: 'Đà Nẵng' },
+        items: [
+            { name: 'Sổ', price: 30000, quantity: 2 },
+            { name: 'Bút', price: 10000, quantity: 3 },
+        ],
+        discount: 0.1,
+    };
+    function tinhTongTruocGiam(items) {
+        return items.reduce((tong, { price, quantity }) => tong + price * quantity, 0);
+    }
+    const tinhTienGiam = (tongTruocGiam, discount) => tongTruocGiam * discount;
+    const tinhTongCuoiCung = (tongTruocGiam, tienGiam) => tongTruocGiam - tienGiam;
+    function taoHoaDon(order) {
+        const { customer, items, discount } = order;
+        const tongTruocGiam = tinhTongTruocGiam(items);
+        const tienGiam = tinhTienGiam(tongTruocGiam, discount);
+        const tongCuoiCung = tinhTongCuoiCung(tongTruocGiam, tienGiam);
+        return {
+            tenKhach: customer.name,
+            tongTruocGiam: tongTruocGiam,
+            tienGiam: tienGiam,
+            tongCuoiCung: tongCuoiCung,
+        };
+    }
+    const hoaDon = taoHoaDon(order);
+    console.log("Tên khách: " + hoaDon.tenKhach);
+    console.log("Tổng trước giảm: " + hoaDon.tongTruocGiam);
+    console.log("Tiền giảm: " + hoaDon.tienGiam);
+    console.log("Tổng cuối: " + hoaDon.tongCuoiCung);
+</script>
+
+</body>
+</html>
